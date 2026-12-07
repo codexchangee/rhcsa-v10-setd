@@ -49,12 +49,12 @@ lvs | grep -q "lv4" || lvcreate -L 100M -n lv4 myvg
 
 blkid /dev/myvg/lv4 | grep -q ext4 || mkfs.ext4 -F /dev/myvg/lv4
 
-mkdir -p /lv1
+mkdir -p /lv4
 
-mount | grep -q "/lv1" || mount /dev/myvg/lv4 /lv1
+mount | grep -q "/lv4" || mount /dev/myvg/lv4 /lv4
 
 grep -q "/dev/myvg/lv4" /etc/fstab || \
-echo "/dev/myvg/lv4 /lv1 ext4 defaults 0 0" >> /etc/fstab
+echo "/dev/myvg/lv4 /lv4 ext4 defaults 0 0" >> /etc/fstab
 
 dnf reinstall -y kernel-core || true
 dracut -f --regenerate-all || true
